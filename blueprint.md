@@ -1,32 +1,80 @@
 # App Blueprint
 
-## Overview
+## App: MyTimeTable7
 
-A smart scheduling application that helps users manage their time effectively. The app allows users to create and customize schedules, integrate with external calendars, and receive intelligent suggestions for optimal scheduling.
+### Overview
+A modern Android timetable application with a dark theme and liquid-glass UI. The app helps users manage their weekly class schedules with smooth animations, soft shadows, and rounded corners for a premium feel.
 
-## Features
+### Navigation
+The app uses a bottom navigation bar for the main sections:
+- **Weekly View (Home):** The main screen for viewing the weekly schedule.
+- **Teachers:** A directory of all teachers.
+- **Subjects:** A list of all subjects.
+- **Alarms:** Manage alarms for classes.
+- **Notes:** A section for special notes.
+- **Settings:** App configuration and customization.
 
-- **Schedule Creation:** Allows users to create and customize their schedules with different time blocks.
-- **Event Integration:** Integrates with external calendar services such as Google Calendar to automatically import events.
-- **Conflict Detection:** Identifies overlapping time blocks and notifies users of potential conflicts.
-- **Intelligent Suggestion Tool:** A generative AI suggests optimal times for scheduling based on the user's existing schedule and typical habits. The tool takes into consideration breaks and prior tasks.
-- **Multi-Device Sync:** Synchronizes the schedule across multiple devices.
-- **Prioritization Assistant:** Assists users in prioritizing tasks and allocating time accordingly, using AI to determine which tasks are the most urgent or important. The tool considers task categories and deadlines.
-- **Daily Overview:** Presents a clear overview of the day's schedule, showing events, tasks, and available time blocks.
+### Features
 
-## Design and Style
+#### Weekly View (Main Screen)
+- **Sticky Liquid-Glass Header:** Contains year and month selectors.
+- **Week Selector Bar:** A rounded oval bar divided into five segments (Week 1 to Week 5), with the selected week highlighted.
+- **Scrollable Day Cards:**
+    - Each day of the week is displayed in its own rounded, curved container with a glass blur effect.
+    - Each card shows the day name and date.
+- **Class Cards:**
+    - Inside each day card, individual classes are shown in rounded sub-boxes.
+    - Displays time range, teacher name, and class title.
+    - **Action Buttons:** Tick (✔) and wrong (✖) buttons to mark class status.
+    - **Persistence:** Class status is saved automatically.
 
-- **Color:** A modern and clean color palette that is easy on the eyes and helps to differentiate between different types of events and tasks.
-- **Layout:** Clean and structured layout, prioritizing clarity and ease of use, with a clear visual hierarchy to guide users through their schedules.
-- **Typography:** 
-    - Body and headline font: 'Inter', a grotesque-style sans-serif, for a modern, objective look in both headings and body text.
-- **Iconography:** Simple, outline-style icons to represent different event types and tasks.
-- **Animation:** Subtle transitions and animations to enhance the user experience, providing visual feedback on interactions without being distracting.
+#### Floating Action Button (+)
+- Opens a bottom sheet menu with a liquid-glass style and animated expansion.
+- **Menu Options:**
+    - New Class
+    - New Homework
+    - New Alarm
+    - New Note
+    - New Teacher
+    - New Subject
+- **New Class Form:**
+    - A clean form to add a new class.
+    - **Fields:** Select subject, select teacher, start/end time.
+    - **Frequency:** Choose between a one-time class (with date selection) or a weekly recurring class (selecting days of the week).
+
+#### Teachers Page
+- Displays a grid or list of teacher profile cards.
+- **Teacher Card:** Shows a circular profile image placeholder, teacher name, subject, and contact notes.
+- **Detailed Profile:** Tapping a teacher opens a detailed page with their class history and weekly schedule.
+
+#### Alarms Page
+- Shows a list of upcoming alarms linked to classes.
+- Alarms integrate with the device’s system alarm service.
+- Displays the active/inactive status for each alarm.
+
+#### Settings Page
+- **Card-Based Layout:** Settings are organized into sections on liquid-glass cards.
+- **Options:**
+    - **Background Color Selector:** A color wheel to customize the app's background.
+    - **Notification Settings:** Configure app notifications.
+    - **Dark Mode Toggle:** Switch between dark and light themes.
+    - **Data Reset:** Option to reset all app data.
+
+### Design and Style
+- **Theme:** Dark theme with a liquid-glass UI (blur and transparency).
+- **Layout:** Mobile-first, responsive, and visually consistent with clean spacing.
+- **Components:** Curved cards, soft shadows, rounded corners, and smooth transitions.
+- **Typography:** Modern, readable font (e.g., 'Inter' or similar).
+- **Iconography:** Minimalist and consistent icons.
+- **Overall Feel:** Modern, premium, and intuitive.
 
 ## Current Plan
-
-1. **Set up the basic project structure.**
-2. **Add necessary dependencies.**
-3. **Implement the basic UI for the daily overview.**
-4. **Create a placeholder for the schedule creation functionality.**
-5. **Implement a basic theme with the Inter font.**
+1.  **Update Navigation:** Switch from a hamburger menu to a bottom navigation bar.
+2.  **Implement Liquid-Glass UI:** Integrate a glassmorphism package and apply the effect to headers, cards, and menus.
+3.  **Redesign Weekly View:**
+    - Create the sticky glass header.
+    - Implement the new segmented week selector.
+    - Group classes by day and display them in nested day/class cards.
+4.  **Implement FAB and Bottom Sheet:** Create the floating action button that opens the styled bottom sheet with new options.
+5.  **Develop New Pages:** Build the structure for the Teachers, Subjects, Alarms, Notes, and Settings pages with the new design.
+6.  **Refine UI/UX:** Add animations, shadows, and ensure the layout is responsive and polished.
