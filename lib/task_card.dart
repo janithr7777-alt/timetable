@@ -42,6 +42,20 @@ class TaskCard extends StatelessWidget {
               ),
             ),
             _buildActionButtons(),
+            PopupMenuButton<String>(
+              onSelected: (value) {
+                if (value == 'edit') {
+                  // Handle edit action
+                }
+              },
+              itemBuilder: (BuildContext context) => <PopupMenuEntry<String>>[
+                const PopupMenuItem<String>(
+                  value: 'edit',
+                  child: Text('Edit'),
+                ),
+              ],
+              icon: const Icon(Icons.more_vert, color: Colors.white),
+            ),
           ],
         ),
       ),

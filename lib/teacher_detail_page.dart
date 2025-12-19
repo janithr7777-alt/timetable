@@ -1,45 +1,77 @@
-
 import 'package:flutter/material.dart';
 import 'package:glassmorphism/glassmorphism.dart';
+import 'package:myapp/models/teacher.dart';
 
 class TeacherDetailPage extends StatelessWidget {
-  final String teacherName;
+  final Teacher teacher;
 
-  const TeacherDetailPage({super.key, required this.teacherName});
+  const TeacherDetailPage({super.key, required this.teacher});
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Colors.deepPurple,
       appBar: AppBar(
-        title: Text(teacherName),
-        backgroundColor: Colors.transparent,
+        title: Text(teacher.name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+        backgroundColor: Colors.deepPurple,
         elevation: 0,
       ),
-      body: Center(
+      body: Padding(
+        padding: const EdgeInsets.all(16.0),
         child: GlassmorphicContainer(
-          width: 300,
-          height: 300,
-          borderRadius: 20,
-          blur: 15,
+          width: double.infinity,
+          height: double.infinity,
+          borderRadius: 16,
+          blur: 10,
           border: 1,
-          linearGradient: LinearGradient(
-            colors: [Colors.white.withOpacity(0.1), Colors.white.withOpacity(0.05)],
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-          ),
-          borderGradient: LinearGradient(
-            colors: [Colors.white.withOpacity(0.5), Colors.white.withOpacity(0.1)],
-          ),
-          child: Center(
-            child: Text(
-              '$teacherName\'s Details',
-              style: const TextStyle(color: Colors.white, fontSize: 24),
-              textAlign: TextAlign.center,
+          linearGradient: LinearGradient(colors: [Colors.white.withAlpha(20), Colors.white.withAlpha(13)]),
+          borderGradient: LinearGradient(colors: [Colors.white.withAlpha(51), Colors.white.withAlpha(26)]),
+          child: Padding(
+            padding: const EdgeInsets.all(20.0),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Center(
+                  child: CircleAvatar(
+                    radius: 50,
+                    backgroundImage: AssetImage(teacher.profileImage),
+                  ),
+                ),
+                const SizedBox(height: 20),
+                Center(
+                  child: Text(teacher.name, style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold)),
+                ),
+                const SizedBox(height: 20),
+                _buildDetailRow(Icons.subject, 'Subjects', teacher.subjects.join(', ')),
+                const SizedBox(height: 16),
+                _buildDetailRow(Icons.access_time, 'Availability', teacher.availability),
+                const SizedBox(height: 16),
+                _buildDetailRow(Icons.notes, 'Notes', teacher.notes),
+              ],
             ),
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildDetailRow(IconData icon, String title, String subtitle) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(icon, color: Colors.white70, size: 24),
+        const SizedBox(width: 16),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 4),
+              Text(subtitle, style: const TextStyle(color: Colors.white70, fontSize: 16)),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }
