@@ -30,6 +30,7 @@ class HomePageState extends State<HomePage> {
 
   Future<void> _loadTaskStatus() async {
     _prefs = await SharedPreferences.getInstance();
+    if (!mounted) return; // Check if the widget is still in the tree
     final taskProvider = Provider.of<TaskProvider>(context, listen: false);
     setState(() {
       for (var task in taskProvider.tasks) {

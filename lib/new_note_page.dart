@@ -103,7 +103,7 @@ class _NewNotePageState extends State<NewNotePage> {
 
   Widget _buildSubjectDropdown() {
     return DropdownButtonFormField<String>(
-      value: _selectedSubject,
+      initialValue: _selectedSubject,
       hint: const Text('Select Subject (Optional)', style: TextStyle(color: Colors.white70)),
       items: _subjects.map((String subject) {
         return DropdownMenuItem<String>(

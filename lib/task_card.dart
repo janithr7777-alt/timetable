@@ -7,7 +7,7 @@ class TaskCard extends StatelessWidget {
   final bool? timeStatus;
   final ValueChanged<bool?> onTimeStatusChanged;
 
-  const TaskCard({
+  TaskCard({
     super.key,
     required this.task,
     required this.timeStatus,

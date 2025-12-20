@@ -167,7 +167,7 @@ class _NewClassPageState extends State<NewClassPage> {
 
   Widget _buildSubjectDropdown() {
     return DropdownButtonFormField<String>(
-      value: _selectedSubject,
+      initialValue: _selectedSubject,
       hint: const Text('Select Subject', style: TextStyle(color: Colors.white70)),
       items: _subjects.map((String subject) {
         return DropdownMenuItem<String>(

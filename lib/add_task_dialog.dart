@@ -108,7 +108,7 @@ class AddTaskDialogState extends State<AddTaskDialog> {
 
   Widget _buildDropdown(String? currentValue, List<String> items, String hint, ValueChanged<String?> onChanged) {
     return DropdownButtonFormField<String>(
-      value: currentValue,
+      initialValue: currentValue,
       items: items.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
       onChanged: onChanged,
       decoration: InputDecoration(
