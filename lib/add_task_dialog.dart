@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:myapp/models/task.dart';
+import 'package:myapp/providers/task_provider.dart';
+import 'package:provider/provider.dart';
 
 class AddTaskDialog extends StatefulWidget {
   const AddTaskDialog({super.key});
 
   @override
-  _AddTaskDialogState createState() => _AddTaskDialogState();
+  AddTaskDialogState createState() => AddTaskDialogState();
 }
 
-class _AddTaskDialogState extends State<AddTaskDialog> {
+class AddTaskDialogState extends State<AddTaskDialog> {
   final _formKey = GlobalKey<FormState>();
   String? _selectedTeacher;
   String? _selectedClassType;
@@ -105,7 +108,7 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
 
   Widget _buildDropdown(String? currentValue, List<String> items, String hint, ValueChanged<String?> onChanged) {
     return DropdownButtonFormField<String>(
-      initialValue: currentValue,
+      value: currentValue,
       items: items.map((item) => DropdownMenuItem(value: item, child: Text(item))).toList(),
       onChanged: onChanged,
       decoration: InputDecoration(
@@ -115,6 +118,11 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
       ),
       dropdownColor: Colors.grey[800],
       style: const TextStyle(color: Colors.white),
+      validator: (value) {
+        if (hint == 'Teacher' && value == null) return 'Please select a teacher';
+        if (hint == 'Class Type' && value == null) return 'Please select a class type';
+        return null;
+      },
     );
   }
 
@@ -152,7 +160,22 @@ class _AddTaskDialogState extends State<AddTaskDialog> {
 
   void _addTask() {
     if (_formKey.currentState!.validate()) {
-      // TODO: Implement task creation logic
+      if (_startTime == null || _endTime == null) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Please select a start and end time')),
+        );
+        return;
+      }
+
+      final task = Task(
+        teacher: _selectedTeacher!,
+        classType: _selectedClassType!,
+        day: _selectedDay,
+        date: _selectedDate,
+        startTime: _startTime!,
+        endTime: _endTime!,
+      );
+      Provider.of<TaskProvider>(context, listen: false).addTask(task);
       Navigator.of(context).pop();
     }
   }

@@ -42,37 +42,39 @@ class _NewHomeworkPageState extends State<NewHomeworkPage> {
             padding: const EdgeInsets.all(16.0),
             child: Form(
               key: _formKey,
-              child: ListView(
-                children: [
-                  _buildTextField(label: 'Title'),
-                  const SizedBox(height: 16),
-                  _buildTextField(label: 'Description', maxLines: 3),
-                  const SizedBox(height: 16),
-                   _buildDatePicker(label: 'Due Date', selectedDate: _dueDate, onSelected: (date) => setState(() => _dueDate = date)),
-                  const SizedBox(height: 16),
-                  _buildSubjectDropdown(),
-                  const SizedBox(height: 32),
-                  ElevatedButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        _formKey.currentState!.save();
-                        // TODO: Save the new homework
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Homework created!')),
-                        );
-                        Navigator.pop(context);
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.deepPurple,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _buildTextField(label: 'Title'),
+                    const SizedBox(height: 16),
+                    _buildTextField(label: 'Description', maxLines: 3),
+                    const SizedBox(height: 16),
+                     _buildDatePicker(label: 'Due Date', selectedDate: _dueDate, onSelected: (date) => setState(() => _dueDate = date)),
+                    const SizedBox(height: 16),
+                    _buildSubjectDropdown(),
+                    const SizedBox(height: 32),
+                    ElevatedButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          _formKey.currentState!.save();
+                          // TODO: Save the new homework
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Homework created!')),
+                          );
+                          Navigator.pop(context);
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.deepPurple,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
+                      child: const Text('Create Homework'),
                     ),
-                    child: const Text('Create Homework'),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

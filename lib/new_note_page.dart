@@ -41,33 +41,35 @@ class _NewNotePageState extends State<NewNotePage> {
             padding: const EdgeInsets.all(16.0),
             child: Form(
               key: _formKey,
-              child: ListView(
-                children: [
-                  _buildTextField(label: 'Note', maxLines: 10),
-                  const SizedBox(height: 16),
-                  _buildSubjectDropdown(),
-                  const SizedBox(height: 32),
-                  ElevatedButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        _formKey.currentState!.save();
-                        // TODO: Save the new note
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Note created!')),
-                        );
-                        Navigator.pop(context);
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.deepPurple,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _buildTextField(label: 'Note', maxLines: 10),
+                    const SizedBox(height: 16),
+                    _buildSubjectDropdown(),
+                    const SizedBox(height: 32),
+                    ElevatedButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          _formKey.currentState!.save();
+                          // TODO: Save the new note
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Note created!')),
+                          );
+                          Navigator.pop(context);
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.deepPurple,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
                       ),
+                      child: const Text('Create Note'),
                     ),
-                    child: const Text('Create Note'),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:glassmorphism/glassmorphism.dart';
-import 'task.dart';
+import 'package:myapp/models/task.dart';
 
 class TaskCard extends StatelessWidget {
   final Task task;
@@ -13,6 +13,8 @@ class TaskCard extends StatelessWidget {
     required this.timeStatus,
     required this.onTimeStatusChanged,
   });
+
+  String get timeKey => '${task.teacher}-${task.classType}-${task.startTime.hour}:${task.startTime.minute}';
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +35,7 @@ class TaskCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(task.time, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
+                  Text('${task.startTime.format(context)} - ${task.endTime.format(context)}', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16)),
                   const SizedBox(height: 5),
                   Text(task.teacher, style: const TextStyle(color: Colors.white70, fontSize: 14)),
                   const SizedBox(height: 5),

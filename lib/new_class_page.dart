@@ -46,48 +46,50 @@ class _NewClassPageState extends State<NewClassPage> {
             padding: const EdgeInsets.all(16.0),
             child: Form(
               key: _formKey,
-              child: ListView(
-                children: [
-                  _buildSubjectDropdown(),
-                  const SizedBox(height: 16),
-                  _buildTextField(label: 'Teacher'),
-                  const SizedBox(height: 16),
-                  _buildTimePicker(label: 'Start Time', selectedTime: _startTime, onSelected: (time) => setState(() => _startTime = time)),
-                  const SizedBox(height: 16),
-                  _buildTimePicker(label: 'End Time', selectedTime: _endTime, onSelected: (time) => setState(() => _endTime = time)),
-                  const SizedBox(height: 16),
-                  SwitchListTile(
-                    title: const Text('Repeats', style: TextStyle(color: Colors.white)),
-                    value: _repeats,
-                    onChanged: (value) => setState(() => _repeats = value),
-                    activeThumbColor: Colors.deepPurple,
-                  ),
-                  if (_repeats)
-                    _buildDaySelector()
-                  else
-                    _buildDatePicker(label: 'Date', selectedDate: _date, onSelected: (date) => setState(() => _date = date)),
-                  const SizedBox(height: 32),
-                  ElevatedButton(
-                    onPressed: () {
-                      if (_formKey.currentState!.validate()) {
-                        _formKey.currentState!.save();
-                        // TODO: Save the new class
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Class created!')),
-                        );
-                        Navigator.pop(context);
-                      }
-                    },
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.deepPurple,
-                      padding: const EdgeInsets.symmetric(vertical: 16),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(10),
-                      ),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _buildSubjectDropdown(),
+                    const SizedBox(height: 16),
+                    _buildTextField(label: 'Teacher'),
+                    const SizedBox(height: 16),
+                    _buildTimePicker(label: 'Start Time', selectedTime: _startTime, onSelected: (time) => setState(() => _startTime = time)),
+                    const SizedBox(height: 16),
+                    _buildTimePicker(label: 'End Time', selectedTime: _endTime, onSelected: (time) => setState(() => _endTime = time)),
+                    const SizedBox(height: 16),
+                    SwitchListTile(
+                      title: const Text('Repeats', style: TextStyle(color: Colors.white)),
+                      value: _repeats,
+                      onChanged: (value) => setState(() => _repeats = value),
+                      activeThumbColor: Colors.deepPurple,
                     ),
-                    child: const Text('Create Class'),
-                  ),
-                ],
+                    if (_repeats)
+                      _buildDaySelector()
+                    else
+                      _buildDatePicker(label: 'Date', selectedDate: _date, onSelected: (date) => setState(() => _date = date)),
+                    const SizedBox(height: 32),
+                    ElevatedButton(
+                      onPressed: () {
+                        if (_formKey.currentState!.validate()) {
+                          _formKey.currentState!.save();
+                          // TODO: Save the new class
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(content: Text('Class created!')),
+                          );
+                          Navigator.pop(context);
+                        }
+                      },
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.deepPurple,
+                        padding: const EdgeInsets.symmetric(vertical: 16),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(10),
+                        ),
+                      ),
+                      child: const Text('Create Class'),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -142,8 +144,10 @@ class _NewClassPageState extends State<NewClassPage> {
 
   Widget _buildDaySelector() {
     final days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    return Wrap(
+      alignment: WrapAlignment.spaceEvenly,
+      spacing: 8.0,
+      runSpacing: 8.0,
       children: List.generate(7, (index) {
         return ChoiceChip(
           label: Text(days[index]),
