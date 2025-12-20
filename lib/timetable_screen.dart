@@ -18,8 +18,8 @@ class TimetableScreen extends StatefulWidget {
 class TimetableScreenState extends State<TimetableScreen> {
   int _selectedIndex = 0;
 
-  static final List<Widget> _pages = <Widget>[
-    HomePage(),
+  final List<Widget> _pages = <Widget>[
+    const HomePage(),
     TeachersPage(),
     SubjectsPage(),
     AlarmsPage(),

@@ -9,7 +9,7 @@ class Task {
   final TimeOfDay startTime;
   final TimeOfDay endTime;
 
-  Task({
+  const Task({
     required this.teacher,
     required this.classType,
     this.day,
