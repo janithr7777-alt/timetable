@@ -10,8 +10,8 @@ class NewNotePage extends StatefulWidget {
 
 class _NewNotePageState extends State<NewNotePage> {
   final _formKey = GlobalKey<FormState>();
-  String? _note;
-  String? _subject;
+  String? _selectedSubject;
+  final List<String> _subjects = ['Math', 'Science', 'English', 'History', 'Art'];
 
   @override
   Widget build(BuildContext context) {
@@ -43,10 +43,9 @@ class _NewNotePageState extends State<NewNotePage> {
               key: _formKey,
               child: ListView(
                 children: [
-                  _buildTextField(label: 'Note', onSaved: (value) => _note = value, maxLines: 10),
+                  _buildTextField(label: 'Note', maxLines: 10),
                   const SizedBox(height: 16),
-                  // TODO: Replace with a dropdown of existing subjects
-                  _buildTextField(label: 'Subject (Optional)', onSaved: (value) => _subject = value),
+                  _buildSubjectDropdown(),
                   const SizedBox(height: 32),
                   ElevatedButton(
                     onPressed: () {
@@ -77,7 +76,7 @@ class _NewNotePageState extends State<NewNotePage> {
     );
   }
 
-  Widget _buildTextField({required String label, required FormFieldSetter<String> onSaved, int maxLines = 1}) {
+  Widget _buildTextField({required String label, int maxLines = 1}) {
     return TextFormField(
       decoration: InputDecoration(
         labelText: label,
@@ -97,7 +96,36 @@ class _NewNotePageState extends State<NewNotePage> {
         }
         return null;
       },
-      onSaved: onSaved,
+    );
+  }
+
+  Widget _buildSubjectDropdown() {
+    return DropdownButtonFormField<String>(
+      value: _selectedSubject,
+      hint: const Text('Select Subject (Optional)', style: TextStyle(color: Colors.white70)),
+      items: _subjects.map((String subject) {
+        return DropdownMenuItem<String>(
+          value: subject,
+          child: Text(subject),
+        );
+      }).toList(),
+      onChanged: (newValue) {
+        setState(() {
+          _selectedSubject = newValue;
+        });
+      },
+      decoration: InputDecoration(
+        labelText: 'Subject (Optional)',
+        labelStyle: const TextStyle(color: Colors.white70),
+        filled: true,
+        fillColor: Colors.white.withAlpha(20),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide.none,
+        ),
+      ),
+      dropdownColor: Colors.black.withAlpha(200),
+      style: const TextStyle(color: Colors.white),
     );
   }
 }

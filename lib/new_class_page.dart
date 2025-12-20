@@ -15,6 +15,8 @@ class _NewClassPageState extends State<NewClassPage> {
   DateTime? _date;
   bool _repeats = false;
   final List<bool> _selectedDays = List.filled(7, false);
+  String? _selectedSubject;
+  final List<String> _subjects = ['Math', 'Science', 'English', 'History', 'Art'];
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +48,7 @@ class _NewClassPageState extends State<NewClassPage> {
               key: _formKey,
               child: ListView(
                 children: [
-                  _buildTextField(label: 'Subject'),
+                  _buildSubjectDropdown(),
                   const SizedBox(height: 16),
                   _buildTextField(label: 'Teacher'),
                   const SizedBox(height: 16),
@@ -156,6 +158,37 @@ class _NewClassPageState extends State<NewClassPage> {
           labelStyle: const TextStyle(color: Colors.white),
         );
       }),
+    );
+  }
+
+  Widget _buildSubjectDropdown() {
+    return DropdownButtonFormField<String>(
+      value: _selectedSubject,
+      hint: const Text('Select Subject', style: TextStyle(color: Colors.white70)),
+      items: _subjects.map((String subject) {
+        return DropdownMenuItem<String>(
+          value: subject,
+          child: Text(subject),
+        );
+      }).toList(),
+      onChanged: (newValue) {
+        setState(() {
+          _selectedSubject = newValue;
+        });
+      },
+      validator: (value) => value == null ? 'Please select a subject' : null,
+      decoration: InputDecoration(
+        labelText: 'Subject',
+        labelStyle: const TextStyle(color: Colors.white70),
+        filled: true,
+        fillColor: Colors.white.withAlpha(20),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide.none,
+        ),
+      ),
+      dropdownColor: Colors.black.withAlpha(200),
+      style: const TextStyle(color: Colors.white),
     );
   }
 }

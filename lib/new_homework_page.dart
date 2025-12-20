@@ -11,6 +11,8 @@ class NewHomeworkPage extends StatefulWidget {
 class _NewHomeworkPageState extends State<NewHomeworkPage> {
   final _formKey = GlobalKey<FormState>();
   DateTime? _dueDate;
+  String? _selectedSubject;
+  final List<String> _subjects = ['Math', 'Science', 'English', 'History', 'Art'];
 
   @override
   Widget build(BuildContext context) {
@@ -48,8 +50,7 @@ class _NewHomeworkPageState extends State<NewHomeworkPage> {
                   const SizedBox(height: 16),
                    _buildDatePicker(label: 'Due Date', selectedDate: _dueDate, onSelected: (date) => setState(() => _dueDate = date)),
                   const SizedBox(height: 16),
-                  // TODO: Replace with a dropdown of existing subjects
-                  _buildTextField(label: 'Subject'),
+                  _buildSubjectDropdown(),
                   const SizedBox(height: 32),
                   ElevatedButton(
                     onPressed: () {
@@ -108,6 +109,37 @@ class _NewHomeworkPageState extends State<NewHomeworkPage> {
           onSelected(date);
         }
       },
+    );
+  }
+
+  Widget _buildSubjectDropdown() {
+    return DropdownButtonFormField<String>(
+      value: _selectedSubject,
+      hint: const Text('Select Subject', style: TextStyle(color: Colors.white70)),
+      items: _subjects.map((String subject) {
+        return DropdownMenuItem<String>(
+          value: subject,
+          child: Text(subject),
+        );
+      }).toList(),
+      onChanged: (newValue) {
+        setState(() {
+          _selectedSubject = newValue;
+        });
+      },
+      validator: (value) => value == null ? 'Please select a subject' : null,
+      decoration: InputDecoration(
+        labelText: 'Subject',
+        labelStyle: const TextStyle(color: Colors.white70),
+        filled: true,
+        fillColor: Colors.white.withAlpha(20),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(10),
+          borderSide: BorderSide.none,
+        ),
+      ),
+      dropdownColor: Colors.black.withAlpha(200),
+      style: const TextStyle(color: Colors.white),
     );
   }
 }

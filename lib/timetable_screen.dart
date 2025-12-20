@@ -78,6 +78,8 @@ class TimetableScreenState extends State<TimetableScreen> {
           unselectedItemColor: Colors.grey,
           elevation: 0,
           type: BottomNavigationBarType.fixed,
+          selectedFontSize: 12,
+          unselectedFontSize: 10,
         ),
       ),
       floatingActionButton: FloatingActionButton(
