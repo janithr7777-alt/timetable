@@ -113,7 +113,7 @@ class AddTaskDialogState extends State<AddTaskDialog> {
       onChanged: onChanged,
       decoration: InputDecoration(
         labelText: hint,
-        labelStyle: TextStyle(color: Colors.white),
+        labelStyle: const TextStyle(color: Colors.white),
         enabledBorder: const UnderlineInputBorder(borderSide: BorderSide(color: Colors.white)),
       ),
       dropdownColor: Colors.grey[800],

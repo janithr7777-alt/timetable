@@ -20,11 +20,11 @@ class TimetableScreenState extends State<TimetableScreen> {
 
   final List<Widget> _pages = <Widget>[
     const HomePage(),
-    TeachersPage(),
-    SubjectsPage(),
-    AlarmsPage(),
-    NotesPage(),
-    SettingsPage(),
+    const TeachersPage(),
+    const SubjectsPage(),
+    const AlarmsPage(),
+    const NotesPage(),
+    const SettingsPage(),
   ];
 
   void _onItemTapped(int index) {
