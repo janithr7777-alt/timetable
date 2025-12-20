@@ -6,7 +6,7 @@ import 'subjects_page.dart';
 import 'alarms_page.dart';
 import 'notes_page.dart';
 import 'settings_page.dart';
-import 'new_class_page.dart';
+import 'quick_actions_menu.dart';
 
 class TimetableScreen extends StatefulWidget {
   const TimetableScreen({super.key});
@@ -80,84 +80,24 @@ class TimetableScreenState extends State<TimetableScreen> {
           type: BottomNavigationBarType.fixed,
         ),
       ),
-      floatingActionButton: _selectedIndex == 0
-          ? FloatingActionButton(
-              onPressed: () {
-                _showBottomSheet(context);
-              },
-              backgroundColor: Colors.deepPurple,
-              child: const Icon(Icons.add),
-            )
-          : null,
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          _showQuickActionsMenu(context);
+        },
+        backgroundColor: Colors.deepPurple,
+        child: const Icon(Icons.add),
+      ),
+      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
     );
   }
 
-  void _showBottomSheet(BuildContext context) {
+  void _showQuickActionsMenu(BuildContext context) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
       builder: (context) {
-        return GlassmorphicContainer(
-          width: double.infinity,
-          height: 300,
-          borderRadius: 20,
-          blur: 10,
-          border: 2,
-          linearGradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white.withAlpha(26),
-              Colors.white.withAlpha(13),
-            ],
-          ),
-          borderGradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [
-              Colors.white.withAlpha(128),
-              Colors.white.withAlpha(26),
-            ],
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(20.0),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: [
-                _buildBottomSheetItem(context, 'New Class', Icons.class_),
-                _buildBottomSheetItem(context, 'New Homework', Icons.assignment),
-                _buildBottomSheetItem(context, 'New Alarm', Icons.alarm_add),
-                _buildBottomSheetItem(context, 'New Note', Icons.note_add),
-                _buildBottomSheetItem(context, 'New Teacher', Icons.person_add),
-                _buildBottomSheetItem(context, 'New Subject', Icons.book_online),
-              ],
-            ),
-          ),
-        );
+        return const QuickActionsMenu();
       },
-    );
-  }
-
-  Widget _buildBottomSheetItem(BuildContext context, String label, IconData icon) {
-    return InkWell(
-      onTap: () {
-        Navigator.pop(context); // Close bottom sheet
-        if (label == 'New Class') {
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const NewClassPage()),
-          );
-        }
-        // Handle tap
-      },
-      child: Row(
-        children: [
-          Icon(icon, color: Colors.white, size: 28),
-          const SizedBox(width: 15),
-          Text(label, style: const TextStyle(color: Colors.white, fontSize: 18)),
-        ],
-      ),
     );
   }
 }
